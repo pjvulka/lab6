@@ -1,5 +1,6 @@
 from src.manager import Manager
 from src.models import Parameters
+import sys
 
 
 def print_section_header(title: str):
@@ -66,8 +67,23 @@ def display_tenants(manager):
 if __name__ == '__main__':
     parameters = Parameters()
     manager = Manager(parameters)
-
     display_apartments(manager)
     display_tenants(manager)
     
     print(f"\n{'=' * 70}\n")
+
+    if len(sys.argv)<3:
+        sys.exit(1)
+    class P:
+        apartments_json_path="data/apartments.json"
+        tenants_json_path="data/tenants.json"
+        transfers_json_path="data/transfers.json"
+    mgr = Manager(parameters=P)
+    c = sum(b.omount_pln for b in mgr.bills if b.apartment == apt_key and b.settlement_month==m)
+    r = sum(t.rent_pln for t in mgr.tenants.values() if t.apartment==apt_key)
+    print(f"Koszty: {c}")
+    print(f"Przychody: {r}")
+    print(f"Bilans: {r-c}")
+
+
+    

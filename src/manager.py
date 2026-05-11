@@ -70,5 +70,20 @@ class Manager:
                 total_due_pln=apartment_settlement.total_due_pln / len(tenants_in_apartment)
             )
         for tenant in tenants_in_apartment ] 
+    def get_tax(year, month, tax_rate):
+        przychody = sum(t.amount_pln for t in self.transfers if t.settlement_year == year and t.settlement_month == month)
+        return round(przychody*tax_rate)
+    
+    def check_deposits(self):
+        errors = []
+        for t_id, t_data in self.tenants.items():
+            suma_wplat=sum(tr.amount_pln for tr in self.transfers if tr.tenant==t_id and tr.type == "deposit")
+            if suma_wplat != t_data.deposit_pln:
+                errors.append(t_id)
+        return errors
+        
+
+
+    
     
     
